@@ -1,0 +1,17 @@
+{
+  "name": "galaxia-festival-site",
+  "version": "1.0.0",
+  "description": "Responsive festival website with admin dashboard and local JSON database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "redis": "^6.4.0"
+  }
+}

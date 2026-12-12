@@ -1,0 +1,123 @@
+{
+  "users": [
+    {
+      "id": "072d06b3-b1c0-41af-b8d2-cd4d55c2f5df",
+      "email": "admin@gmail.com",
+      "passwordHash": "f201a6b504d5dc7babea6f32dad03bad:e279aad8c44bba4adc83d2b338ce68eadbacaaff0df5497dd2b3951c343fc34f68879a52f13d36a47f93121f3190772ce8926278733016152b1bdca12eddc53d"
+    }
+  ],
+  "settings": {
+    "festivalName": "INSPIRON 2K26–27",
+    "tagline": "TECHNICAL FIESTA",
+    "description": "A celebration of talent, creativity and student energy. Discover events, bring your team together and be part of INSPIRON Fest.",
+    "organizer": "Sanpada College of Commerce & Technology",
+    "year": "2026",
+    "location": "Sanpada College of Commerce & Technology, Navi Mumbai",
+    "heroLogo": "INSPIRON-FEST",
+    "primaryColor": "#ed1024",
+    "registrationMessage": "Your event registration has been received. The event team will contact you with further details.",
+    "collegeTitle": "Sanpada College of Commerce & Technology",
+    "collegeIntro": "Established in 2004, Sanpada College of Commerce & Technology nurtures students through quality education and opportunities for academic, professional and personal development.",
+    "collegeDetails": "The college offers programmes across commerce, management and technology, and encourages participation in cultural festivals, sports, seminars, industrial visits and NSS activities. It is affiliated with the University of Mumbai for its degree programmes.",
+    "collegeAddress": "Plot No. 3, 4, 5, Sector 2, Sanpada (W), Behind Sanpada Railway Station, Navi Mumbai – 400705",
+    "collegeWebsite": "https://scct.edu.in/",
+    "sheetWebhookUrl": "https://script.google.com/macros/s/AKfycbzxbE5uNINvfcjVg6J0k_Q1_DQ6CzDX7kHqUdYPzsNBToxj9u1sovkcpezhKLwreKtEQw/exec",
+    "sheetWebhookToken": "91f8c54a75aa5e0ff688f9e0835390c2b9399ab4f457d6ca4157454669b04b41"
+  },
+  "events": [
+    {
+      "title": "Astro Legends",
+      "category": "Sports",
+      "day": "Day 1",
+      "date": "Thu, 17 Dec 2026",
+      "time": "8:00 AM onwards",
+      "venue": "St. Mary's ICSE, Koparkhairane Court",
+      "contact": "Prathamesh Kapote: 7620857630",
+      "description": "Experience the passion, excitement, and thrill of football! ⚽🔥 A game of teamwork, skill, determination, and unforgettable goals. 🏆",
+      "rules": "5 players per side (5-a-side). 2 rolling substitutes.\nDuration: 10 minutes + 2 minute break + 10 minutes.\nThe referee's decision is final.\nLots and draws are finalised only by the organising committee.\nTeam members cannot be changed after registration until the end of the competition.\nChanges in rules, schedule, or draws are at the discretion of the WCCBM sports committee.",
+      "image": "/uploads/1796819636761-bccf8f274c.jpg",
+      "paymentType": "Paid",
+      "price": 1,
+      "formFields": "1 Member Name*",
+      "id": "item-1796911382387-wzil5"
+    }
+  ],
+  "members": [
+    {
+      "name": "Umar Shaikh",
+      "role": "NSS HEAD",
+      "description": "Umar Shaikh is an enthusiastic and dedicated NSS Head and Event Management Coordinator. He plays an important role in organizing events, managing activities, coordinating teams, and ensuring the smooth execution of programs. With strong leadership, communication, and teamwork skills, he motivates volunteers to participate actively in social and cultural activities. His goal is to create successful events, encourage teamwork, and contribute positively to the community through NSS initiatives.",
+      "image": "/uploads/1796919917959-9ce6bf959c.webp",
+      "id": "item-1796912774627-zaxpr"
+    },
+    {
+      "name": "Sahil Pophale",
+      "role": "NSS MANAGER",
+      "description": "Sahil Pophale It manage the nss team",
+      "image": "/uploads/1796920562958-a0192e5730.webp",
+      "id": "item-1796920572865-hdds8"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is there any age limit?",
+      "answer": "Open to all college students & guests. Carry valid college ID.",
+      "id": "item-1796820766767-riim6"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "ed6a58b1-21ec-4fdb-9b27-a345c8545a79",
+      "name": "chaitanya parab",
+      "email": "sckchaitanya8@gmail.com",
+      "phone": "8356027286",
+      "amount": 1,
+      "status": "New",
+      "answers": {
+        "name": "chaitanya parab",
+        "year": "First year",
+        "email": "sckchaitanya8@gmail.com",
+        "phone": "8356027286",
+        "college": "sfsdfds",
+        "custom_0": "Sahil Pophale"
+      },
+      "college": "sfsdfds",
+      "eventId": "item-1796911382387-wzil5",
+      "createdAt": "2026-12-10T14:04:45.064Z",
+      "eventTitle": "Astro Legends",
+      "paymentType": "Paid",
+      "paymentStatus": "Paid",
+      "paymentId": "pay_UAN3YSPlz35BGs",
+      "paymentLinkId": "plink_UAN1hHn2xMs1kQ",
+      "paidAt": "2026-12-10T14:06:57.379Z",
+      "sheetSynced": true
+    }
+  ],
+  "faculty": [
+    {
+      "id": "item-1796782108014-2yfse",
+      "name": "Umar Shaikh",
+      "role": "NSS HEAD",
+      "event": "Code in 120",
+      "description": "Umar Shaikh is an enthusiastic and dedicated NSS Head and Event Management Coordinator. He plays an important role in organizing events, managing activities, coordinating teams, and ensuring the smooth execution of programs. With strong leadership, communication, and teamwork skills, he motivates volunteers to participate actively in social and cultural activities. His goal is to create successful events, encourage teamwork, and contribute positively to the community through NSS initiatives.",
+      "contact": "5555555555",
+      "image": "/uploads/1796919917959-9ce6bf959c.webp"
+    }
+  ],
+  "uploads": [
+    {
+      "filename": "1796919917959-9ce6bf959c.webp",
+      "originalName": "Umar_Shaikh.webp",
+      "size": 421928,
+      "type": "image/webp",
+      "uploadedAt": "2026-12-10T16:25:17.960Z"
+    },
+    {
+      "filename": "1796920562958-a0192e5730.webp",
+      "originalName": "sahil_pophale.webp",
+      "size": 84514,
+      "type": "image/webp",
+      "uploadedAt": "2026-12-10T16:36:02.958Z"
+    }
+  ]
+}

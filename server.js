@@ -8,6 +8,7 @@ const { URL } = require('url');
 for(const envFile of ['.env','.env.development.local']){const full=path.join(__dirname,envFile);if(typeof process.loadEnvFile==='function'&&fs.existsSync(full))process.loadEnvFile(full);}
 const rateLimit=require('./lib/rate-limit');
 const razorpay=require('./lib/razorpay');
+const youpi=require('./lib/youpi');
 const payments=require('./lib/payments');
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
@@ -139,10 +140,11 @@ async function processRegistration(req,body,key){
  if(record.paymentType==='Paid'){
   if(!payments.configured())return {status:503,body:{error:'Online payment has not been set up by the organiser yet, so paid registrations cannot be accepted right now.',contactOrganiser:true}};
   try{
-   const checkout=await payments.startCheckout({record,callbackUrl:`${publicBaseUrl(req)}/payment/callback`});
+   const base=publicBaseUrl(req);
+   const checkout=await payments.startCheckout({record,callbackUrl:`${base}/payment/callback`,youpiReturnUrl:`${base}/payment/youpi-return?order=${encodeURIComponent(record.id)}`});
    if(checkout.error)return {status:checkout.status,body:{error:checkout.error,...(checkout.contactOrganiser?{contactOrganiser:true}:{})}};
    if(checkout.alreadyPaid)return {status:200,body:{message:'This payment is already complete. Your registration is confirmed.'}};
-   return {status:200,body:{paymentUrl:checkout.paymentUrl,message:'Redirecting to secure Razorpay payment…'}};
+   return {status:200,body:{paymentUrl:checkout.paymentUrl,message:`Redirecting to secure ${payments.providerLabel()} payment…`}};
   }catch(err){console.error('[payments] Checkout failed:',err.message);return {status:503,body:{error:'The payment system is temporarily unavailable (the payment database could not be reached). No money has been taken. Please try again in a few minutes.',contactOrganiser:true}};}
  }
  const outcome=await commitRegistration(record);if(!outcome.saved)return {status:409,body:{error:outcome.reason}};
@@ -181,6 +183,25 @@ const server=http.createServer(async(req,res)=>{
     const state=result.state==='unknown'?'failed':result.state;
     return redirect(res,result.eventId?`/register/${encodeURIComponent(result.eventId)}?payment=${state}`:`/events?payment=${state}`);
    }catch(err){console.error('[payments] Callback confirmation failed:',err.message);return redirect(res,'/events?payment=pending');}
+  }
+  if(req.method==='GET'&&p==='/payment/youpi-return'){
+   const limit=await rateLimit.hit('payment-callback',clientIp(req),30,600);if(!limit.allowed)return send(res,429,'Too many requests. Please try again later.');
+   const orderId=String(url.searchParams.get('order')||'').toLowerCase();
+   if(!UUID_RE.test(orderId)||!payments.configured())return redirect(res,'/events?payment=failed');
+   try{
+    const result=await payments.confirmPayment({orderId,source:'return'},commitRegistration);
+    const state=result.state==='unknown'?'failed':result.state;
+    return redirect(res,result.eventId?`/register/${encodeURIComponent(result.eventId)}?payment=${state}`:`/events?payment=${state}`);
+   }catch(err){console.error('[payments] YouPI return confirmation failed:',err.message);return redirect(res,'/events?payment=pending');}
+  }
+  if(req.method==='POST'&&p==='/api/payments/youpi-webhook'){
+   const raw=await readBody(req,1024*1024);
+   if(!youpi.verifyWebhookSignature(raw,req.headers))return send(res,400,{error:'Invalid signature.'});
+   let payload;try{payload=JSON.parse(raw.toString('utf8'));}catch{return send(res,400,{error:'Invalid JSON.'});}
+   const paymentId=typeof payload?.paymentId==='string'?payload.paymentId:'';
+   if(!paymentId)return send(res,200,{ok:true,ignored:true});
+   try{const result=await payments.confirmPayment({youpiPaymentId:paymentId,source:`webhook:${String(payload.event||'').slice(0,40)}`},commitRegistration);return send(res,200,{ok:true,state:result.state});}
+   catch(err){console.error('[payments] YouPI webhook processing failed:',err.message);return send(res,500,{error:'Processing failed.'});}
   }
   if(req.method==='POST'&&p==='/api/payments/webhook'){
    const raw=await readBody(req,1024*1024);
